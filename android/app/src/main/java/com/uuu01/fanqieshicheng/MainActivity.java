@@ -1,4 +1,4 @@
-﻿package com.uuu01.fanqieshicheng;
+package com.uuu01.fanqieshicheng;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
