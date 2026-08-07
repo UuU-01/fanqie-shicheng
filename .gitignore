@@ -1,0 +1,3 @@
+# Android signing key (do not commit)
+android/keystore/
+android/keystore.properties

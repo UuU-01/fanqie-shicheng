@@ -635,13 +635,23 @@
   }
 
   /* ---------------- Data export / import ---------------- */
+
   function exportData() {
     var payload = store.exportData();
-    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var json = JSON.stringify(payload, null, 2);
+    var name = '番茄时光备份-' + TT.todayStr() + '.json';
+    if (window.AndroidBridge && typeof window.AndroidBridge.saveFile === 'function') {
+      window.AndroidBridge.saveFile(name, json);
+      store.settings.lastExportAt = new Date().toISOString();
+      store.saveSettings();
+      showToast('备份已导出 📤');
+      return;
+    }
+    var blob = new Blob([json], { type: 'application/json' });
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = '番茄时光备份-' + TT.todayStr() + '.json';
+    a.download = name;
     document.body.appendChild(a);
     a.click();
     a.remove();
